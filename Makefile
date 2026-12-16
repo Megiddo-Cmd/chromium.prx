@@ -2,6 +2,7 @@ TARGET = chromium
 OBJS = \
     src/main.o \
     src/plugin.o \
+    src/bridge.o \
     src/browser_detect.o \
     src/overlay.o \
     src/compositor.o \
@@ -17,7 +18,7 @@ INCDIR = include
 CFLAGS = -O2 -G0 -Wall -Wextra -std=c99
 ASFLAGS = $(CFLAGS)
 LIBDIR =
-LIBS = -lpspgu -lpspge -lpspdisplay -lpspctrl -lpspdebug -lpspkernel
+LIBS = -lpspgu -lpspge -lpspdisplay -lpspctrl -lpspdebug -lpspkernel -lpspnet -lpsphttp -lpspssl
 
 PSPSDK = $(shell psp-config --pspsdk-path)
 include $(PSPSDK)/lib/build.mak

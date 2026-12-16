@@ -1,6 +1,7 @@
 #include <pspdebug.h>
 #include <pspkernel.h>
 
+#include "bridge.h"
 #include "browser.h"
 #include "chromium.h"
 #include "input.h"
@@ -24,6 +25,12 @@ int plugin_init(void)
         return -1;
     }
 
+    if (bridge_init(8080) < 0) {
+        /* Networking may be unavailable in VSH; keep the overlay usable. */
+        pspDebugScreenPrintf("[%s] local bridge unavailable\\n",
+                             CHROMIUM_PLUGIN_NAME);
+    }
+
     g_initialized = 1;
     pspDebugScreenPrintf("[%s] ready (Phase 1)\\n", CHROMIUM_PLUGIN_NAME);
     return 0;
@@ -35,6 +42,7 @@ void plugin_shutdown(void)
         return;
     }
     input_shutdown();
+    bridge_shutdown();
     compositor_shutdown();
     overlay_shutdown();
     browser_detect_shutdown();
