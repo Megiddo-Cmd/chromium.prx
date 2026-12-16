@@ -1,0 +1,11 @@
+*.o
+*.elf
+*.prx
+*.sfo
+*.pbp
+EBOOT.PBP
+PARAM.SFO
+dist/
+build/
+.vscode/
+.idea/
