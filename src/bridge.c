@@ -113,6 +113,14 @@ static void proxy_https_to_http(int client, const char *url)
     request_id = sceHttpCreateRequestWithURL(connection_id, PSP_HTTP_METHOD_GET,
                                               url, 0);
     if (request_id < 0) goto fail;
+    sceHttpAddExtraHeader(request_id, "Accept",
+        "text/html,application/xhtml+xml,application/javascript,text/javascript,"
+        "text/css,application/json,image/*,*/*;q=0.8", 0);
+    sceHttpAddExtraHeader(request_id, "Accept-Language",
+        "en-US,ja-JP,ko-KR,zh-CN;q=0.8", 0);
+    /* Avoid a decompression dependency in the first PSP renderer stage. */
+    sceHttpAddExtraHeader(request_id, "Accept-Encoding", "identity", 0);
+    sceHttpAddExtraHeader(request_id, "Cache-Control", "no-cache", 0);
     if (sceHttpSendRequest(request_id, NULL, 0) < 0) goto fail;
 
     /* Some SDK revisions expose this call; retaining a safe 200 default
