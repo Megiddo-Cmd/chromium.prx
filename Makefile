@@ -9,7 +9,8 @@ OBJS = \
     src/input.o \
     src/chromium/chromium_init.o \
     src/chromium/chromium_memory.o \
-    src/chromium/chromium_surface.o
+    src/chromium/chromium_surface.o \
+    src/chromium/chromium_text.o
 
 BUILD_PRX = 1
 PRX_EXPORTS = exports.exp
