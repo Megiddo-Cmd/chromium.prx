@@ -9,3 +9,7 @@ dist/
 build/
 .vscode/
 .idea/
+
+# Host test artifacts
+tests/*.o
+tests/test_text
